@@ -6,6 +6,10 @@
   --text-secondary: #a0a0ab;
   --accent: #7c6ff7;
   --accent-muted: #5a4fd1;
+  /* Text-safe accents: white on --accent is 3.84:1 and --accent on a card 3.95:1, both under WCAG AA 4.5:1 */
+  --accent-fill: #5a4fd1;
+  --accent-fill-hover: #4b41b8;
+  --accent-text: #9d93fa;
   --border-button: #4a4a55;
   --border-input: #3a3a45;
   --success: #4caf50;
@@ -28,7 +32,7 @@ body {
   font: 1.0625rem/1.6 var(--sans);
 }
 
-a { color: var(--accent); text-underline-offset: 0.18em; }
+a { color: var(--accent-text); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
@@ -73,8 +77,8 @@ code { font-size: 0.92em; background: var(--bg-elevated); border: 1px solid var(
   border-radius: var(--radius-button);
   font-weight: 600; text-decoration: none;
 }
-.btn-filled { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
-.btn-filled:hover { background: var(--accent-muted); border-color: var(--accent-muted); }
+.btn-filled { background: var(--accent-fill); color: #ffffff; border: 1px solid var(--accent-fill); }
+.btn-filled:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
 .btn-outlined { color: var(--text-primary); border: 1px solid var(--border-button); }
 .btn-outlined:hover { background: var(--bg-elevated); }
 @media (min-width: 30rem) { .actions .btn { min-width: 240px; } }
@@ -137,7 +141,7 @@ section + section { border-top: 1px solid var(--border-input); }
   display: grid; place-items: center;
   width: 2rem; height: 2rem;
   border-radius: 50%;
-  background: var(--accent); color: #ffffff;
+  background: var(--accent-fill); color: #ffffff;
   font-weight: 700;
 }
 .steps .step-head .icon { width: 1.75rem; height: 1.75rem; }
