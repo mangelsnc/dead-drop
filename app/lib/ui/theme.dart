@@ -13,7 +13,9 @@ import 'package:flutter/material.dart';
 ///   text-primary:  #E8E8EC
 ///   text-secondary:#A0A0AB
 ///   text-disabled: #777780  (4.6:1 on bg-surface) ✅
-///   accent:        #7C6FF7
+///   accent:        #7C6FF7  (graphics only: 3.84:1 under white text)
+///   accent-muted:  #5A4FD1  (6.05:1 under white text) ✅
+///   accent-text:   #9D93FA  (6.58:1 on bg-surface, 5.77:1 on bg-elevated) ✅
 ///   border-btn:    #4A4A55  (3.2:1 on bg-surface) ✅
 ///   border-input:  #3A3A45  (3.0:1 on bg-surface) ✅
 ///   toggle-off:    bg-elevated + 2px border #4A4A55 ✅
@@ -30,6 +32,9 @@ abstract final class DeadDropColors {
   // Accent
   static const accent = Color(0xFF7C6FF7);
   static const accentMuted = Color(0xFF5A4FD1);
+
+  /// The accent for text on a dark surface; [accent] is too dark for it.
+  static const accentText = Color(0xFF9D93FA);
 
   // Borders (WCAG AA compliant)
   static const borderButton = Color(0xFF4A4A55); // 3.2:1 on bg-surface
@@ -104,7 +109,7 @@ ThemeData deadDropTheme() {
     // ── Buttons ───────────────────────────────────────────
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: DeadDropColors.accent,
+        backgroundColor: DeadDropColors.accentMuted,
         foregroundColor: Colors.white,
         disabledBackgroundColor: DeadDropColors.bgElevated,
         disabledForegroundColor: DeadDropColors.textDisabled,
@@ -127,7 +132,7 @@ ThemeData deadDropTheme() {
 
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: DeadDropColors.accent,
+        foregroundColor: DeadDropColors.accentText,
         disabledForegroundColor: DeadDropColors.textDisabled,
       ),
     ),
