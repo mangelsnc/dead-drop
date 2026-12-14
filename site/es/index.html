@@ -6,11 +6,22 @@
 <title>DeadDrop — entrega archivos solo con una pantalla y una cámara</title>
 <meta name="description" content="Pasa archivos de un dispositivo a otro sin internet, sin cables y sin Bluetooth: códigos QR animados en una pantalla, la cámara en la otra. Software libre, licencia MIT.">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" type="image/png" href="../icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
 <link rel="alternate" hreflang="en" href="../">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Material Icons, Apache-2.0, google/material-design-icons: the same glyphs the app uses -->
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M5,20h14v-2H5V20z M5,10h4v6h6v-6h4l-7-7L5,10z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M5,20h14v-2H5V20z M19,9h-4V3H9v6H5l7,7L19,9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12,17c1.1,0,2-0.9,2-2s-0.9-2-2-2s-2,0.9-2,2S10.9,17,12,17z M18,8h-1V6c0-2.76-2.24-5-5-5S7,3.24,7,6v2H6 c-1.1,0-2,0.9-2,2v10c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2V10C20,8.9,19.1,8,18,8z M8.9,6c0-1.71,1.39-3.1,3.1-3.1 s3.1,1.39,3.1,3.1v2H8.9V6z M18,20H6V10h12V20z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M15,21h-2v-2h2V21z M13,14h-2v5h2V14z M21,12h-2v4h2V12z M19,10h-2v2h2V10z M7,12H5v2h2V12z M5,10H3v2h2V10z M12,5h2V3h-2V5 z M4.5,4.5v3h3v-3H4.5z M9,9H3V3h6V9z M4.5,16.5v3h3v-3H4.5z M9,21H3v-6h6V21z M16.5,4.5v3h3v-3H16.5z M21,9h-6V3h6V9z M19,19v-3 l-4,0v2h2v3h4v-2H19z M17,12l-4,0v2h4V12z M13,10H7v2h2v2h2v-2h2V10z M14,9V7h-2V5h-2v4L14,9z M6.75,5.25h-1.5v1.5h1.5V5.25z M6.75,17.25h-1.5v1.5h1.5V17.25z M18.75,5.25h-1.5v1.5h1.5V5.25z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol>
+</svg>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <div class="wrap">
@@ -28,26 +39,28 @@
   <div class="wrap">
     <div class="hero">
       <div>
+        <img class="hero-icon" src="../icon.png" alt="" width="96" height="96">
         <h1>Entrega un archivo solo con una pantalla y una cámara.</h1>
         <p class="lede">Sin internet, sin cables, sin Bluetooth. Un dispositivo muestra una sucesión de códigos QR; el otro los apunta con la cámara. El archivo llega cifrado y ninguna red lo ve pasar.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#download">Descargar DeadDrop</a>
-          <a class="btn btn-quiet" href="#how">Ver cómo funciona</a>
+          <a class="btn btn-filled" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar DeadDrop</a>
+          <a class="btn btn-outlined" href="#how">Ver cómo funciona</a>
         </div>
       </div>
       <figure class="handover-figure" style="margin:0">
         <div class="handover" aria-hidden="true">
           <div class="screen">
+            <svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18V4h14M82 4h14v14M96 82v14H82M18 96H4V82"/></svg>
             <svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
           </div>
           <div class="beam"></div>
-          <div class="camera"></div>
+          <svg class="camera"><use href="#i-camera"/></svg>
         </div>
         <figcaption class="handover-caption">La pantalla que envía cambia de código varias veces por segundo. La luz es el único enlace.</figcaption>
       </figure>
     </div>
 
-    <aside class="notice" aria-labelledby="status-title">
+    <aside class="notice card" aria-labelledby="status-title">
       <h2 id="status-title">Lee esto antes de confiar tu seguridad a DeadDrop</h2>
       <p>DeadDrop está en desarrollo activo; el MVP se entrega en febrero de 2027. Hoy ya funciona la transferencia cifrada entre dos dispositivos, y también una bóveda con contraseña señuelo y autodestrucción opcional, con límites reales:</p>
       <ul>
@@ -84,15 +97,18 @@
     <div class="wrap">
       <h2>Cómo funciona</h2>
       <ol class="steps">
-        <li>
+        <li class="card step">
+          <div class="step-head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
           <h3>Elige el archivo</h3>
           <p>En el dispositivo que envía, pulsa <strong lang="en">Send a file</strong> (enviar un archivo) y elígelo. La app, por ahora, está en inglés. Sin cuenta y sin configurar nada.</p>
         </li>
-        <li>
+        <li class="card step">
+          <div class="step-head"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg></div>
           <h3>Muestra los códigos</h3>
           <p>La pantalla reproduce códigos QR animados. El archivo viaja dentro, sellado para que solo el dispositivo que recibe pueda abrirlo.</p>
         </li>
-        <li>
+        <li class="card step">
+          <div class="step-head"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <h3>Apunta la cámara</h3>
           <p>En el otro dispositivo, pulsa <strong lang="en">Receive a file</strong> (recibir un archivo) y apunta a la pantalla. Da igual perderse algún código: sigue leyendo hasta tener el archivo entero. Después elige <strong lang="en">Save to this device</strong> (guardar en este dispositivo) o <strong lang="en">Save to the vault</strong> (guardar en la bóveda).</p>
         </li>
@@ -106,47 +122,47 @@
       <h2>Descargar</h2>
       <p class="prose">Gratis para Windows, macOS, Linux y Android. Cada archivo sale de la última versión publicada en GitHub, junto a su suma de comprobación SHA-256.</p>
       <ul class="downloads">
-        <li>
+        <li class="card">
           <h3>Windows</h3>
           <ol>
             <li>Descomprímelo donde quieras y ejecuta <code>dead_drop.exe</code>.</li>
             <li>Si SmartScreen te avisa, pulsa <em>Más información</em> y después <em>Ejecutar de todas formas</em>.</li>
           </ol>
           <div class="get">
-            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-windows-x64.zip">Descargar para Windows</a>
+            <a class="btn btn-filled" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar para Windows</a>
             <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-windows-x64.zip.sha256">Suma SHA-256</a>
           </div>
         </li>
-        <li>
+        <li class="card">
           <h3>macOS</h3>
           <ol>
             <li>Descomprímelo y mueve DeadDrop a Aplicaciones.</li>
             <li>La primera vez, haz clic derecho y elige <em>Abrir</em>. La app no está notarizada, así que Gatekeeper pregunta.</li>
           </ol>
           <div class="get">
-            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-macos-arm64.tar.gz">Descargar para Mac (Apple silicon)</a>
+            <a class="btn btn-filled" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-macos-arm64.tar.gz"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar para Mac (Apple silicon)</a>
             <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-macos-arm64.tar.gz.sha256">Suma SHA-256</a>
           </div>
         </li>
-        <li>
+        <li class="card">
           <h3>Linux</h3>
           <ol>
             <li>Descomprímelo: <code>tar xzf deaddrop-linux-x64.tar.gz</code></li>
             <li>Ejecuta <code>./dead_drop</code></li>
           </ol>
           <div class="get">
-            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-linux-x64.tar.gz">Descargar para Linux</a>
+            <a class="btn btn-filled" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-linux-x64.tar.gz"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar para Linux</a>
             <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-linux-x64.tar.gz.sha256">Suma SHA-256</a>
           </div>
         </li>
-        <li>
+        <li class="card">
           <h3>Android</h3>
           <ol>
             <li>Abre el archivo descargado en el móvil.</li>
             <li>La primera vez, Android te pide permitir instalar desde este origen. No está en ninguna tienda de aplicaciones, a propósito.</li>
           </ol>
           <div class="get">
-            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-android.apk">Descargar para Android</a>
+            <a class="btn btn-filled" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-android.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar para Android</a>
             <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-android.apk.sha256">Suma SHA-256</a>
           </div>
         </li>
@@ -160,22 +176,22 @@
     <div class="wrap">
       <h2>Qué protege y qué no</h2>
       <div class="split">
-        <div>
+        <div class="card yes">
           <h3>Protege</h3>
           <ul>
-            <li><strong>El contenido durante la entrega.</strong> Se sella en el dispositivo que envía y solo se abre en el que recibe.</li>
-            <li><strong>Frente al rastro de red.</strong> No se usa internet, wifi, Bluetooth ni cable, así que ningún servidor guarda constancia de la transferencia.</li>
-            <li><strong>Los archivos que guardes en la bóveda</strong>, tras una contraseña, con una contraseña señuelo opcional que abre un segundo entorno.</li>
-            <li><strong>La integridad.</strong> Si falta o cambia un solo byte, la app te avisa en lugar de darte un archivo roto.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-yes"/></svg><span><strong>El contenido durante la entrega.</strong> Se sella en el dispositivo que envía y solo se abre en el que recibe.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-yes"/></svg><span><strong>Frente al rastro de red.</strong> No se usa internet, wifi, Bluetooth ni cable, así que ningún servidor guarda constancia de la transferencia.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-yes"/></svg><span><strong>Los archivos que guardes en la bóveda</strong>, tras una contraseña, con una contraseña señuelo opcional que abre un segundo entorno.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-yes"/></svg><span><strong>La integridad.</strong> Si falta o cambia un solo byte, la app te avisa en lugar de darte un archivo roto.</span></li>
           </ul>
         </div>
-        <div>
+        <div class="card no">
           <h3>No protege</h3>
           <ul>
-            <li><strong>Un dispositivo ya infectado.</strong> El malware puede leer los archivos antes de enviarlos o después de recibirlos.</li>
-            <li><strong>Cámaras en la sala</strong> combinadas con un dispositivo receptor comprometido.</li>
-            <li><strong>A la otra persona</strong> si comparte el archivo una vez lo tiene.</li>
-            <li><strong>Los archivos guardados fuera de la bóveda</strong>, ni una contraseña débil frente a quien copie tu almacenamiento y lo ataque sin conexión.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-no"/></svg><span><strong>Un dispositivo ya infectado.</strong> El malware puede leer los archivos antes de enviarlos o después de recibirlos.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-no"/></svg><span><strong>Cámaras en la sala</strong> combinadas con un dispositivo receptor comprometido.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-no"/></svg><span><strong>A la otra persona</strong> si comparte el archivo una vez lo tiene.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-no"/></svg><span><strong>Los archivos guardados fuera de la bóveda</strong>, ni una contraseña débil frente a quien copie tu almacenamiento y lo ataque sin conexión.</span></li>
           </ul>
         </div>
       </div>
@@ -187,19 +203,19 @@
     <div class="wrap">
       <h2>Preguntas rápidas</h2>
       <div class="faq">
-        <details>
+        <details class="card">
           <summary>¿Necesito internet?</summary>
           <p>No. Ni para usarla ni para activarla. Si copias el instalador por USB, ni siquiera para instalarla.</p>
         </details>
-        <details>
+        <details class="card">
           <summary>¿Y si alguien me obliga a desbloquearla?</summary>
           <p>La bóveda puede tener una contraseña señuelo: un segundo entorno, cifrado por separado, que preparas de antemano con tus propios archivos. Desbloquearlo tarda lo mismo que desbloquear el real. Solo sirve si lo preparas antes y mantienes su contenido creíble; los archivos fuera de la bóveda no tienen esa protección.</p>
         </details>
-        <details>
+        <details class="card">
           <summary>¿Es legal?</summary>
           <p>Sí. DeadDrop es software libre con licencia MIT, cualquiera puede auditarlo y no oculta que está instalado. Protege el mismo derecho que una carta cerrada: el secreto de las comunicaciones.</p>
         </details>
-        <details>
+        <details class="card">
           <summary>¿Cuesta algo?</summary>
           <p>No, ni lo costará. DeadDrop es software libre con licencia MIT: cualquiera puede usarlo, copiarlo, estudiarlo y mejorarlo.</p>
         </details>
@@ -212,7 +228,7 @@
     <div class="wrap">
       <h2>#cryptograFREE</h2>
       <p class="prose">DeadDrop participa en el reto #cryptograFREE, organizado por RootedCON y Criptored, en estas categorías.</p>
-      <div class="table-scroll">
+      <div class="table-scroll card">
         <table>
           <thead><tr><th scope="col">Categoría</th><th scope="col">Qué hace DeadDrop en ella</th></tr></thead>
           <tbody>
