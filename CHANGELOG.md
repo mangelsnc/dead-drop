@@ -5,6 +5,22 @@ All notable changes to DeadDrop are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] — 2026-12-14
+
+### Added
+
+- *(site)* Publish a bilingual landing page on GitHub Pages
+- *(site)* Match the app's palette, icon and controls
+
+### Documentation
+
+- *(design)* Replace the stale icon and say where the real copies live
+
+### Fixed
+
+- *(site)* Keep accent text above WCAG AA contrast
+- *(ui)* Put button labels on accents that meet WCAG AA
+
 ## [1.5.6] — 2026-11-27
 
 ### Documentation
