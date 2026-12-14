@@ -19,6 +19,12 @@ name: Release
 on:
   push:
     branches: [main]
+    # The website ships through pages.yml; a push that only touches it
+    # changes nothing in the app and must not cut a release.
+    paths-ignore:
+      - 'site/**'
+      - 'scripts/check-site.sh'
+      - '.github/workflows/pages.yml'
 
 permissions:
   contents: write

@@ -2,6 +2,8 @@
 
 **Pass files from one device to another with no internet, no cables, no Bluetooth. Just the screen and the camera.**
 
+**Website:** [mangelsnc.github.io/dead-drop](https://mangelsnc.github.io/dead-drop/) · [en español](https://mangelsnc.github.io/dead-drop/es/)
+
 > ⚠️ **Development status — read this before relying on DeadDrop for your safety**
 >
 > DeadDrop is in **active development** (MVP target: February 2027). **What works today:** air-gapped file transfer via animated QR codes, end-to-end encrypted (X25519 + XSalsa20-Poly1305, Ed25519-signed session) between two devices; and a **vault** with a passphrase-protected decoy environment and optional self-destruct.

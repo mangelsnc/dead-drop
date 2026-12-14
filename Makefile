@@ -89,7 +89,7 @@ STAMP := .make/image-$(subst :,-,$(IMAGE))
 # with $(FLUTTER_VERSION); fall back to PATH otherwise, with a warning.
 HOST_FLUTTER := $(shell command -v fvm >/dev/null 2>&1 && echo "fvm flutter" || echo "flutter")
 
-.PHONY: help image image-force _check-host-flutter _volumes build-linux build-android build-ios build-macos test test-timing analyze docker-status docker-clean docker-clean-all docker-cache-report docker-prune-hint clean shell doctor
+.PHONY: help site-check site-serve image image-force _check-host-flutter _volumes build-linux build-android build-ios build-macos test test-timing analyze docker-status docker-clean docker-clean-all docker-cache-report docker-prune-hint clean shell doctor
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -197,6 +197,20 @@ analyze: $(STAMP) _volumes ## Run static analysis (flutter analyze)
 		cd $(APP_DIR) && \
 		flutter pub get && \
 		flutter analyze"
+
+# The website (site/) is plain static files, so it needs a shell and a web
+# server, not the Flutter image. Small pinned images keep it fast.
+SITE_TOOLS_IMAGE := alpine:3.20
+SITE_SERVE_IMAGE := python:3.13-alpine
+SITE_PORT        ?= 8000
+
+site-check: ## Check the website loads nothing from other hosts and links real release assets
+	docker run --rm --user $(UID):$(GID) -v "$(CURDIR):/workspace:ro" -w /workspace \
+		$(SITE_TOOLS_IMAGE) sh scripts/check-site.sh site
+
+site-serve: ## Serve the website on http://localhost:$(SITE_PORT) (Ctrl-C to stop)
+	docker run --rm $(TTY) -p 127.0.0.1:$(SITE_PORT):8000 -v "$(CURDIR)/site:/site:ro" \
+		$(SITE_SERVE_IMAGE) python -m http.server 8000 --directory /site
 
 # Guard for the Apple targets: catches a host Flutter that does not match
 # .fvmrc before spending five minutes in Xcode only to fail on an API that

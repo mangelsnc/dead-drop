@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadDrop — entrega archivos solo con una pantalla y una cámara</title>
+<meta name="description" content="Pasa archivos de un dispositivo a otro sin internet, sin cables y sin Bluetooth: códigos QR animados en una pantalla, la cámara en la otra. Software libre, licencia MIT.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="../icon.png" alt="" width="32" height="32">DeadDrop</a>
+    <nav aria-label="Sitio">
+      <a class="hide-narrow" href="#how">Cómo funciona</a>
+      <a class="hide-narrow" href="#download">Descargar</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Entrega un archivo solo con una pantalla y una cámara.</h1>
+        <p class="lede">Sin internet, sin cables, sin Bluetooth. Un dispositivo muestra una sucesión de códigos QR; el otro los apunta con la cámara. El archivo llega cifrado y ninguna red lo ve pasar.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download">Descargar DeadDrop</a>
+          <a class="btn btn-quiet" href="#how">Ver cómo funciona</a>
+        </div>
+      </div>
+      <figure class="handover-figure" style="margin:0">
+        <div class="handover" aria-hidden="true">
+          <div class="screen">
+            <svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+          </div>
+          <div class="beam"></div>
+          <div class="camera"></div>
+        </div>
+        <figcaption class="handover-caption">La pantalla que envía cambia de código varias veces por segundo. La luz es el único enlace.</figcaption>
+      </figure>
+    </div>
+
+    <aside class="notice" aria-labelledby="status-title">
+      <h2 id="status-title">Lee esto antes de confiar tu seguridad a DeadDrop</h2>
+      <p>DeadDrop está en desarrollo activo; el MVP se entrega en febrero de 2027. Hoy ya funciona la transferencia cifrada entre dos dispositivos, y también una bóveda con contraseña señuelo y autodestrucción opcional, con límites reales:</p>
+      <ul>
+        <li><strong>Ninguna parte independiente ha revisado este código.</strong> Las primitivas están auditadas (libsodium); la forma en que esta aplicación las combina, no.</li>
+        <li>La autodestrucción viene desactivada, descarta claves y no archivos, y un atacante puede dispararla a propósito fallando contraseñas una y otra vez.</li>
+        <li>El señuelo contiene solo lo que tú pongas en él. Un señuelo sin preparar no convence a nadie.</li>
+      </ul>
+      <p>La lista completa, incluida la fortaleza de la contraseña y los ataques sin conexión, está en <a href="https://github.com/mangelsnc/dead-drop/blob/main/docs/security.md">el documento de seguridad</a> (en inglés).</p>
+    </aside>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Por qué existe</h2>
+      <p class="prose">Tienes documentos que entregar a alguien que está a un metro de ti. Todas las formas habituales de hacerlo dejan algo atrás.</p>
+      <div class="three">
+        <div>
+          <h3>Por internet</h3>
+          <p>El correo, la mensajería y la nube, aunque cifren, dejan un registro permanente en servidores ajenos: quién envía, quién recibe y cuándo.</p>
+        </div>
+        <div>
+          <h3>Bluetooth o AirDrop</h3>
+          <p>Emiten señales que se pueden detectar, y el sistema operativo las registra.</p>
+        </div>
+        <div>
+          <h3>Un pendrive</h3>
+          <p>Lo primero que se requisa en un control, y una vía clásica de malware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <ol class="steps">
+        <li>
+          <h3>Elige el archivo</h3>
+          <p>En el dispositivo que envía, pulsa <strong lang="en">Send a file</strong> (enviar un archivo) y elígelo. La app, por ahora, está en inglés. Sin cuenta y sin configurar nada.</p>
+        </li>
+        <li>
+          <h3>Muestra los códigos</h3>
+          <p>La pantalla reproduce códigos QR animados. El archivo viaja dentro, sellado para que solo el dispositivo que recibe pueda abrirlo.</p>
+        </li>
+        <li>
+          <h3>Apunta la cámara</h3>
+          <p>En el otro dispositivo, pulsa <strong lang="en">Receive a file</strong> (recibir un archivo) y apunta a la pantalla. Da igual perderse algún código: sigue leyendo hasta tener el archivo entero. Después elige <strong lang="en">Save to this device</strong> (guardar en este dispositivo) o <strong lang="en">Save to the vault</strong> (guardar en la bóveda).</p>
+        </li>
+      </ol>
+      <p class="aside" style="margin-top:1.75rem">Pon los dos dispositivos en modo avión si quieres demostrar que no interviene ninguna red. La transferencia funciona igual.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Descargar</h2>
+      <p class="prose">Gratis para Windows, macOS, Linux y Android. Cada archivo sale de la última versión publicada en GitHub, junto a su suma de comprobación SHA-256.</p>
+      <ul class="downloads">
+        <li>
+          <h3>Windows</h3>
+          <ol>
+            <li>Descomprímelo donde quieras y ejecuta <code>dead_drop.exe</code>.</li>
+            <li>Si SmartScreen te avisa, pulsa <em>Más información</em> y después <em>Ejecutar de todas formas</em>.</li>
+          </ol>
+          <div class="get">
+            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-windows-x64.zip">Descargar para Windows</a>
+            <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-windows-x64.zip.sha256">Suma SHA-256</a>
+          </div>
+        </li>
+        <li>
+          <h3>macOS</h3>
+          <ol>
+            <li>Descomprímelo y mueve DeadDrop a Aplicaciones.</li>
+            <li>La primera vez, haz clic derecho y elige <em>Abrir</em>. La app no está notarizada, así que Gatekeeper pregunta.</li>
+          </ol>
+          <div class="get">
+            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-macos-arm64.tar.gz">Descargar para Mac (Apple silicon)</a>
+            <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-macos-arm64.tar.gz.sha256">Suma SHA-256</a>
+          </div>
+        </li>
+        <li>
+          <h3>Linux</h3>
+          <ol>
+            <li>Descomprímelo: <code>tar xzf deaddrop-linux-x64.tar.gz</code></li>
+            <li>Ejecuta <code>./dead_drop</code></li>
+          </ol>
+          <div class="get">
+            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-linux-x64.tar.gz">Descargar para Linux</a>
+            <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-linux-x64.tar.gz.sha256">Suma SHA-256</a>
+          </div>
+        </li>
+        <li>
+          <h3>Android</h3>
+          <ol>
+            <li>Abre el archivo descargado en el móvil.</li>
+            <li>La primera vez, Android te pide permitir instalar desde este origen. No está en ninguna tienda de aplicaciones, a propósito.</li>
+          </ol>
+          <div class="get">
+            <a class="btn btn-primary" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-android.apk">Descargar para Android</a>
+            <a class="sum" href="https://github.com/mangelsnc/dead-drop/releases/latest/download/deaddrop-android.apk.sha256">Suma SHA-256</a>
+          </div>
+        </li>
+      </ul>
+      <p class="aside">iPhone: la app se compila y se comprueba, pero no se distribuye, porque instalarla fuera de la App Store exige un certificado de pago de Apple.</p>
+      <p class="aside">Para comprobar que lo que has descargado es lo que produce el código fuente público, sigue <a href="https://github.com/mangelsnc/dead-drop/blob/main/docs/reproducible-builds.md">la guía de verificación</a> (en inglés). Todas las versiones anteriores están en <a href="https://github.com/mangelsnc/dead-drop/releases">la página de versiones</a>.</p>
+    </div>
+  </section>
+
+  <section id="protects">
+    <div class="wrap">
+      <h2>Qué protege y qué no</h2>
+      <div class="split">
+        <div>
+          <h3>Protege</h3>
+          <ul>
+            <li><strong>El contenido durante la entrega.</strong> Se sella en el dispositivo que envía y solo se abre en el que recibe.</li>
+            <li><strong>Frente al rastro de red.</strong> No se usa internet, wifi, Bluetooth ni cable, así que ningún servidor guarda constancia de la transferencia.</li>
+            <li><strong>Los archivos que guardes en la bóveda</strong>, tras una contraseña, con una contraseña señuelo opcional que abre un segundo entorno.</li>
+            <li><strong>La integridad.</strong> Si falta o cambia un solo byte, la app te avisa en lugar de darte un archivo roto.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>No protege</h3>
+          <ul>
+            <li><strong>Un dispositivo ya infectado.</strong> El malware puede leer los archivos antes de enviarlos o después de recibirlos.</li>
+            <li><strong>Cámaras en la sala</strong> combinadas con un dispositivo receptor comprometido.</li>
+            <li><strong>A la otra persona</strong> si comparte el archivo una vez lo tiene.</li>
+            <li><strong>Los archivos guardados fuera de la bóveda</strong>, ni una contraseña débil frente a quien copie tu almacenamiento y lo ataque sin conexión.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside" style="margin-top:1.5rem">La versión en lenguaje llano y la técnica están en <a href="https://github.com/mangelsnc/dead-drop/blob/main/docs/security.md">el documento de seguridad</a> (en inglés). Para informar de una vulnerabilidad en privado, consulta <a href="https://github.com/mangelsnc/dead-drop/blob/main/SECURITY.md">la política de seguridad</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Preguntas rápidas</h2>
+      <div class="faq">
+        <details>
+          <summary>¿Necesito internet?</summary>
+          <p>No. Ni para usarla ni para activarla. Si copias el instalador por USB, ni siquiera para instalarla.</p>
+        </details>
+        <details>
+          <summary>¿Y si alguien me obliga a desbloquearla?</summary>
+          <p>La bóveda puede tener una contraseña señuelo: un segundo entorno, cifrado por separado, que preparas de antemano con tus propios archivos. Desbloquearlo tarda lo mismo que desbloquear el real. Solo sirve si lo preparas antes y mantienes su contenido creíble; los archivos fuera de la bóveda no tienen esa protección.</p>
+        </details>
+        <details>
+          <summary>¿Es legal?</summary>
+          <p>Sí. DeadDrop es software libre con licencia MIT, cualquiera puede auditarlo y no oculta que está instalado. Protege el mismo derecho que una carta cerrada: el secreto de las comunicaciones.</p>
+        </details>
+        <details>
+          <summary>¿Cuesta algo?</summary>
+          <p>No, ni lo costará. DeadDrop es software libre con licencia MIT: cualquiera puede usarlo, copiarlo, estudiarlo y mejorarlo.</p>
+        </details>
+      </div>
+      <p class="aside" style="margin-top:1.5rem">Más respuestas en <a href="https://github.com/mangelsnc/dead-drop/blob/main/docs/faq.md">las preguntas frecuentes</a>, y cada paso en <a href="https://github.com/mangelsnc/dead-drop/blob/main/docs/user-guide.md">la guía de uso</a> (ambas en inglés).</p>
+    </div>
+  </section>
+
+  <section id="cryptografree">
+    <div class="wrap">
+      <h2>#cryptograFREE</h2>
+      <p class="prose">DeadDrop participa en el reto #cryptograFREE, organizado por RootedCON y Criptored, en estas categorías.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Categoría</th><th scope="col">Qué hace DeadDrop en ella</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cifrado</th><td>Un acuerdo de claves X25519 nuevo en cada transferencia, XSalsa20-Poly1305 para cada fragmento, una sesión firmada con Ed25519, BLAKE2b para la integridad del archivo y Argon2id para la bóveda. Nada de criptografía propia: primitivas auditadas, comprobadas contra vectores de prueba publicados.</td></tr>
+            <tr><th scope="row">Identidad</th><td>Una identidad Ed25519 duradera por dispositivo, guardada en el llavero del sistema. El receptor verifica la firma del emisor y recuerda las claves que ya ha visto, así que un cambio posterior se detecta. Las huellas se muestran como palabras que se pueden comparar en voz alta.</td></tr>
+            <tr><th scope="row">Máquina local</th><td>La bóveda es un árbol de archivos cifrado en el dispositivo: un archivo sellado por entrada, con los nombres de archivo también cifrados.</td></tr>
+            <tr><th scope="row">Evasión y ocultación</th><td>Frente a la coacción directa: la contraseña señuelo abre un segundo entorno con claves propias, y desbloquear cuesta lo mismo con la contraseña real, con la señuelo o con una equivocada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="https://github.com/mangelsnc/dead-drop">Código fuente</a>
+      <a href="https://github.com/mangelsnc/dead-drop/blob/main/LICENSE">Licencia MIT</a>
+      <a href="https://github.com/mangelsnc/dead-drop/blob/main/SECURITY.md">Política de seguridad</a>
+      <a href="https://github.com/mangelsnc/dead-drop/blob/main/CONTRIBUTING.md">Colaborar</a>
+      <a href="../" hreflang="en" lang="en">Read in English</a>
+    </div>
+    <p>Esta página no carga nada de nadie más: ni fuentes, ni rastreadores, ni cookies.</p>
+    <p class="closing">DeadDrop no te hace invisible. Te devuelve la posibilidad de entregar información en persona sin que medio mundo se entere.</p>
+  </div>
+</footer>
+
+<script src="../qr.js"></script>
+</body>
+</html>
